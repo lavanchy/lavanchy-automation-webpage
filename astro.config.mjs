@@ -8,14 +8,15 @@ import path from 'node:path';
 
 // Nur Dev-Server: Ordner-URLs aus public/ (z.B. /landkarte/) auf index.html umleiten.
 // In Produktion macht das nginx.
+/** @type {import('vite').Plugin} */
 const publicDirIndex = {
   name: 'public-dir-index',
   apply: 'serve',
   configureServer(server) {
     server.middlewares.use((req, _res, next) => {
-      const url = (req.url || '').split('?')[0];
+      const [url, query] = (req.url || '').split(/\?(.*)/s);
       if (url.endsWith('/') && fs.existsSync(path.join('public', url, 'index.html'))) {
-        req.url = url + 'index.html' + (req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '');
+        req.url = url + 'index.html' + (query !== undefined ? '?' + query : '');
       }
       next();
     });
