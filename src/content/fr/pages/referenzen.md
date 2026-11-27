@@ -53,10 +53,6 @@ weitereIdeen:
       text: "Les e-mails sont catégorisés automatiquement. Les processus adaptés sont déclenchés et des brouillons de réponse préparés."
     - title: "L'IA comme étape de processus"
       text: "Lorsque des informations doivent être classées, résumées ou préparées, un processus peut, sur demande, comporter une étape d'IA. Là où l'IA n'est pas nécessaire, la solution reste volontairement simple."
-fallstudienHinweis:
-  headline: "Devenez une étude de cas"
-  text: "J'élabore gratuitement des études de cas pour des entreprises sélectionnées. Vous obtenez une solution d'automatisation sur mesure. J'obtiens un cas de référence pour mon activité."
-  ctaLabel: "Réserver ma place (étude de cas)"
 abschlussCta:
   headline: "Prêts à simplifier vos processus ?"
   text: "Lors d'un premier entretien gratuit, nous examinons ensemble l'un de vos processus. Sans engagement, en français, allemand ou anglais."

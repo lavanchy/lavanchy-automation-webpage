@@ -60,10 +60,6 @@ kosten:
       text: "A clearly scoped project with an agreed fee, set out in writing in the quote. An agreed cost ceiling is binding. Additional effort only happens with your approval."
     - title: "Operation"
       text: "Hosting, licences and usage costs from third-party providers, as well as any maintenance, are listed separately."
-mittenCta:
-  headline: "Become a case study"
-  text: "I'm developing free case studies for selected businesses. You get a tailor-made automation solution. I get a reference case for my work."
-  ctaLabel: "Secure a case-study spot"
 qualitaet:
   headline: "Quality you can trace"
   introSatz: "Every automation I build is documented against a fixed set of criteria. That record captures:"

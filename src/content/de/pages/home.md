@@ -54,10 +54,6 @@ referenzabschnitt:
       label: "mehr bearbeitete Fälle innerhalb eines Jahres"
   linkLabel: "Mehr zu den Referenzen"
   linkHref: "/de/referenzen/"
-fallstudienHinweis:
-  headline: "Jetzt einsteigen, als Fallstudie"
-  text: "Für ausgewählte Betriebe erarbeite ich kostenlose Fallstudien. Ihr bekommt eine massgeschneiderte Automatisierungslösung. Ich erhalte einen Referenzfall für meine Arbeit."
-  ctaLabel: "Kostenloses Erstgespräch buchen"
 ueberMichTeaser:
   headline: "Wer dahintersteckt"
   text:

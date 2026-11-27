@@ -54,10 +54,6 @@ referenzabschnitt:
       label: "de dossiers traités en plus en une année"
   linkLabel: "En savoir plus sur les références"
   linkHref: "/fr/referenzen/"
-fallstudienHinweis:
-  headline: "Devenez une étude de cas"
-  text: "J'élabore gratuitement des études de cas pour des entreprises sélectionnées. Vous obtenez une solution d'automatisation sur mesure. J'obtiens un cas de référence pour mon activité."
-  ctaLabel: "Réserver ma place (étude de cas)"
 ueberMichTeaser:
   headline: "Qui se cache derrière"
   text:

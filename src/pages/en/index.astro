@@ -13,7 +13,7 @@ import portraitPhoto from '../../assets/brand/loic-portrait.jpg';
 
 const entry = await getEntry('homeEn', 'home');
 if (!entry) throw new Error('Content entry "home" (en) not found');
-const { hero, problem, landkarteTeaser, angebot, kontrolle, referenzabschnitt, fallstudienHinweis, ueberMichTeaser, abschlussCta } =
+const { hero, problem, landkarteTeaser, angebot, kontrolle, referenzabschnitt, ueberMichTeaser, abschlussCta } =
   entry.data;
 ---
 
@@ -106,15 +106,7 @@ const { hero, problem, landkarteTeaser, angebot, kontrolle, referenzabschnitt, f
     </a>
   </Section>
 
-  <Section class="text-center">
-    <div class="mx-auto max-w-2xl">
-      <h2 class="mb-4 font-heading text-2xl font-bold text-text">{fallstudienHinweis.headline}</h2>
-      <p class="mb-6 leading-relaxed text-text-muted">{fallstudienHinweis.text}</p>
-      <CtaButton label={fallstudienHinweis.ctaLabel} />
-    </div>
-  </Section>
-
-  <Section bg="paper" class="bg-surface">
+  <Section>
     <div class="grid items-center gap-8 md:grid-cols-2">
       <Image
         src={portraitPhoto}

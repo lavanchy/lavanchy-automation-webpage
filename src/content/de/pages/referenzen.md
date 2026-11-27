@@ -53,10 +53,6 @@ weitereIdeen:
       text: "E-Mails werden automatisch kategorisiert. Passende Prozesse werden ausgelöst und Antwortentwürfe vorbereitet."
     - title: "KI als Prozessschritt"
       text: "Wenn Informationen klassifiziert, zusammengefasst oder vorbereitet werden müssen, kann ein Prozess auf Wunsch einen KI Schritt enthalten. Wo keine KI nötig ist, bleibt die Lösung bewusst einfach."
-fallstudienHinweis:
-  headline: "Jetzt einsteigen, als Fallstudie"
-  text: "Für ausgewählte Betriebe erarbeite ich kostenlose Fallstudien. Ihr bekommt eine massgeschneiderte Automatisierungslösung. Ich erhalte einen Referenzfall für meine Arbeit."
-  ctaLabel: "Fallstudien-Platz sichern"
 abschlussCta:
   headline: "Bereit, eure Prozesse zu vereinfachen?"
   text: "In einem kostenlosen Erstgespräch schauen wir gemeinsam auf einen eurer Abläufe. Unverbindlich, auf Deutsch, Französisch oder Englisch."

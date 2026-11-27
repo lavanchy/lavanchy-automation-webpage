@@ -60,10 +60,6 @@ kosten:
       text: "Ein abgegrenzter Umfang mit vereinbarter Vergütung, schriftlich in der Offerte. Ein vereinbartes Kostendach ist verbindlich. Mehraufwand gibt es nur nach eurer Freigabe."
     - title: "Betrieb"
       text: "Hosting, Lizenzen und Verbrauchskosten von Drittanbietern sowie eine allfällige Wartung weisen wir separat aus."
-mittenCta:
-  headline: "Jetzt einsteigen, als Fallstudie"
-  text: "Für ausgewählte Betriebe erarbeite ich kostenlose Fallstudien. Ihr bekommt eine massgeschneiderte Automatisierungslösung. Ich erhalte einen Referenzfall für meine Arbeit."
-  ctaLabel: "Fallstudien-Platz sichern"
 qualitaet:
   headline: "Qualität, die nachvollziehbar ist"
   introSatz: "Jede Automatisierung, die ich umsetze, wird anhand eines festen Kriterienkatalogs dokumentiert. Der Katalog hält fest:"

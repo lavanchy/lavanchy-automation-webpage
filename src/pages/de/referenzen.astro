@@ -7,11 +7,10 @@ import TitledCard from '../../components/TitledCard.astro';
 import Tile from '../../components/Tile.astro';
 import StatGrid from '../../components/StatGrid.astro';
 import ClosingCta from '../../components/ClosingCta.astro';
-import CtaButton from '../../components/CtaButton.astro';
 
 const entry = await getEntry('referenzen', 'referenzen');
 if (!entry) throw new Error('Content entry "referenzen" not found');
-const { hero, fallstudien, weitereIdeen, fallstudienHinweis, abschlussCta } = entry.data;
+const { hero, fallstudien, weitereIdeen, abschlussCta } = entry.data;
 
 function fallstudienBloecke(fallstudie: (typeof fallstudien)[number]) {
   return [
@@ -67,15 +66,7 @@ function tileGridClass(count: number) {
     ))
   }
 
-  <Section class="text-center">
-    <div class="mx-auto max-w-2xl">
-      <h2 class="mb-4 font-heading text-2xl font-bold text-text">{fallstudienHinweis.headline}</h2>
-      <p class="mb-6 leading-relaxed text-text-muted">{fallstudienHinweis.text}</p>
-      <CtaButton label={fallstudienHinweis.ctaLabel} />
-    </div>
-  </Section>
-
-  <Section bg="paper" class="bg-surface">
+  <Section>
     <h2 class="mb-2 font-heading text-3xl font-bold text-text">{weitereIdeen.headline}</h2>
     <p class="mb-8 max-w-3xl leading-relaxed text-text-muted">{weitereIdeen.intro}</p>
     <div class="grid gap-6 md:grid-cols-2">

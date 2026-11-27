@@ -53,10 +53,6 @@ weitereIdeen:
       text: "Emails are categorized automatically. Matching processes are triggered and reply drafts are prepared."
     - title: "AI as a process step"
       text: "When information needs to be classified, summarized or prepared, a process can include an AI step on request. Where AI isn't needed, the solution stays deliberately simple."
-fallstudienHinweis:
-  headline: "Become a case study"
-  text: "I'm developing free case studies for selected businesses. You get a tailor-made automation solution. I get a reference case for my work."
-  ctaLabel: "Secure a case-study spot"
 abschlussCta:
   headline: "Ready to simplify your processes?"
   text: "In a free intro call, we'll take a look at one of your workflows together. No obligation, in German, French or English."

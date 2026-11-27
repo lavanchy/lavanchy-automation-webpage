@@ -60,10 +60,6 @@ kosten:
       text: "Un périmètre délimité avec une rémunération convenue, fixée par écrit dans l'offre. Un plafond de coûts convenu est contraignant. Tout travail supplémentaire nécessite votre accord."
     - title: "Exploitation"
       text: "L'hébergement, les licences et les coûts d'utilisation de prestataires tiers ainsi qu'une éventuelle maintenance sont indiqués séparément."
-mittenCta:
-  headline: "Devenez une étude de cas"
-  text: "J'élabore gratuitement des études de cas pour des entreprises sélectionnées. Vous obtenez une solution d'automatisation sur mesure. J'obtiens un cas de référence pour mon activité."
-  ctaLabel: "Réserver ma place (étude de cas)"
 qualitaet:
   headline: "Une qualité traçable"
   introSatz: "Chaque automatisation que je mets en œuvre est documentée selon une grille de critères fixe. Cette grille consigne :"

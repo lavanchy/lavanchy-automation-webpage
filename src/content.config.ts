@@ -61,11 +61,6 @@ const homeSchema = z.object({
     linkLabel: z.string(),
     linkHref: z.string(),
   }),
-  fallstudienHinweis: z.object({
-    headline: z.string(),
-    text: z.string(),
-    ctaLabel: z.string(),
-  }),
   ueberMichTeaser: z.object({
     headline: z.string(),
     text: z.array(z.string()),
@@ -106,11 +101,6 @@ const leistungenSchema = z.object({
       items: z.array(titledText),
     })
     .optional(),
-  mittenCta: z.object({
-    headline: z.string(),
-    text: z.string(),
-    ctaLabel: z.string(),
-  }),
   qualitaet: z.object({
     headline: z.string(),
     introSatz: z.string(),
@@ -169,11 +159,6 @@ const referenzenSchema = z.object({
     headline: z.string(),
     intro: z.string(),
     items: z.array(titledText),
-  }),
-  fallstudienHinweis: z.object({
-    headline: z.string(),
-    text: z.string(),
-    ctaLabel: z.string(),
   }),
   abschlussCta: z.object({ headline: z.string(), text: z.string(), buttonLabel: z.string() }),
 });

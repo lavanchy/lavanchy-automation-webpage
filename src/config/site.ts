@@ -16,8 +16,8 @@ export const siteConfig = {
     country: 'Schweiz',
   },
   // RAV-Auflage bis zu diesem Datum: keine Preise, kein Angebots-/Bestellformular.
-  // Erlaubt sind: Erstgespräch-CTA (oben), ein allgemeines Kontaktformular
-  // (Name/E-Mail/Nachricht) und der Hinweis auf kostenlose Fallstudien.
+  // Erlaubt sind: Erstgespräch-CTA (oben) und ein allgemeines Kontaktformular
+  // (Name/E-Mail/Nachricht).
   ravRestrictionActive: true,
   ravRestrictionEndDate: '2026-09-29',
 } as const;
