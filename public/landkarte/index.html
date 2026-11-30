@@ -299,6 +299,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .btn-book-xl{display:flex;flex-direction:column;gap:2px;width:100%;max-width:520px;font-size:clamp(20px,2.4vw,26px);padding:20px 28px;border-radius:14px}
 .btn-book-xl small{font-size:14px;font-weight:500;opacity:.9}
 .cta .btn-book{background:var(--ok);color:#fff}
+.cta .btn-send{background:var(--ok);color:#fff;font-size:18px;padding:16px 28px;justify-self:start;box-shadow:0 8px 22px -10px rgba(47,158,107,.9)}
+.cta .btn-send:hover{background:#268559;transform:translateY(-1px)}
+.cta .btn-send:disabled{background:#5E7A6C;box-shadow:none;cursor:not-allowed;transform:none}
 .cta .or{font-size:14px;color:#C6D2DD}
 .book-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;background:#E3F3EB;border:2px solid var(--ok);border-radius:var(--radius);padding:20px 24px}
 .book-banner h3{font-size:22px}
@@ -722,8 +725,8 @@ de:{
   privOkText:"Nach deinen Angaben landen keine Kundendaten in KI-Tools. Bei jeder Automatisierung prüfe ich trotzdem, wo die Daten verarbeitet werden, bevorzugt in der Schweiz oder der EU.",
   ctaTitle:"Willst du sehen, wie dein erster Ablauf konkret aussieht?",
   ctaText:"In 30 Minuten schauen wir deine Landkarte gemeinsam an. Wir nehmen den Ablauf mit den meisten Stunden und gehen ihn Schritt für Schritt durch. Du erfährst, was sich lohnt, was es ungefähr kostet und was du besser so lässt, wie es ist.",
-  ctaBookXl:"Jetzt Termin buchen <small>30 Min. · kostenlos</small>",
-  ctaOr:"Lieber zuerst in Ruhe lesen? Hol dir den vollständigen Bericht als PDF per E-Mail. Loïc erhält dein Ergebnis ebenfalls und meldet sich persönlich bei dir.",
+  pdfCtaTitle:"Hol dir deinen vollständigen Bericht als PDF",
+  pdfCtaText:"Kostenlos per E-Mail, zum Ablegen oder Weitergeben ans Team. Loïc erhält dein Ergebnis ebenfalls und meldet sich persönlich bei dir.",
   printCta:e=>"<b>Termin buchen (30 Min., kostenlos):</b> cal.meetergo.com/loic-lavanchy/30-min-meeting<br><b>E-Mail:</b> "+e,
   emailLabel:"Deine E-Mail-Adresse", emailPh:"name@firma.ch",
   phoneLabel:"Telefonnummer <span style='font-weight:400;color:#9FB2C3'>(optional)</span>", phonePh:"+41 79 123 45 67",
@@ -890,8 +893,8 @@ en:{
   privOkText:"According to your answers, no customer data ends up in AI tools. With every automation, I still check where the data is processed, preferably in Switzerland or the EU.",
   ctaTitle:"Want to see what your first process would look like?",
   ctaText:"In 30 minutes, we go through your map together. We take the process with the most hours and walk through it step by step. You’ll find out what’s worth it, roughly what it costs and what you’re better off leaving as it is.",
-  ctaBookXl:"Book a call now <small>30 min · free</small>",
-  ctaOr:"Prefer to read it first? Get the full report as a PDF by email. Loïc also receives your result and will get in touch with you personally.",
+  pdfCtaTitle:"Get your full report as a PDF",
+  pdfCtaText:"Free by email, to keep or share with your team. Loïc also receives your result and will get in touch with you personally.",
   printCta:e=>"<b>Book a call (30 min, free):</b> cal.meetergo.com/loic-lavanchy/30-min-meeting<br><b>Email:</b> "+e,
   emailLabel:"Your email address", emailPh:"name@company.com",
   phoneLabel:"Phone number <span style='font-weight:400;color:#9FB2C3'>(optional)</span>", phonePh:"+41 79 123 45 67",
@@ -1058,8 +1061,8 @@ fr:{
   privOkText:"D’après vos réponses, aucune donnée client ne se retrouve dans des outils d’IA. Pour chaque automatisation, je vérifie tout de même où les données sont traitées, de préférence en Suisse ou dans l’UE.",
   ctaTitle:"Vous voulez voir à quoi ressemblerait concrètement votre premier processus ?",
   ctaText:"En 30 minutes, nous parcourons votre carte ensemble. Nous prenons le processus qui prend le plus d’heures et le passons en revue étape par étape. Vous saurez ce qui vaut la peine, ce que cela coûte environ et ce qu’il vaut mieux laisser tel quel.",
-  ctaBookXl:"Réserver un appel <small>30 min · gratuit</small>",
-  ctaOr:"Vous préférez d’abord le lire tranquillement ? Recevez le rapport complet en PDF par e-mail. Loïc reçoit également votre résultat et vous contactera personnellement.",
+  pdfCtaTitle:"Recevez votre rapport complet en PDF",
+  pdfCtaText:"Gratuitement par e-mail, à conserver ou à partager avec votre équipe. Loïc reçoit également votre résultat et vous contactera personnellement.",
   printCta:e=>"<b>Réserver un appel (30 min, gratuit) :</b> cal.meetergo.com/loic-lavanchy/30-min-meeting<br><b>E-mail :</b> "+e,
   emailLabel:"Votre adresse e-mail", emailPh:"nom@entreprise.ch",
   phoneLabel:"Numéro de téléphone <span style='font-weight:400;color:#9FB2C3'>(facultatif)</span>", phonePh:"+41 79 123 45 67",
@@ -1679,17 +1682,15 @@ function reportBody(a, r, full){
       '<p>'+t("startText", fmtH(first.save/WEEKS))+'</p>'+
       '<p>'+esc(goalSentence(a.goal, r.saveWeek))+'</p><p class="sig">'+esc(CONTACT.name)+', Lavanchy Automation</p></div></section>' : '')+
     findings+
-    '<section class="cta"><h3>'+esc(t("ctaTitle"))+'</h3>'+
-      '<p>'+esc(t("ctaText"))+'</p>'+
+    '<section class="cta"><h3>'+esc(t(full ? "ctaTitle" : "pdfCtaTitle"))+'</h3>'+
+      '<p>'+esc(t(full ? "ctaText" : "pdfCtaText"))+'</p>'+
       (full ? '<p class="print-cta">'+t("printCta", CONTACT.email)+'</p>' :
-      '<a class="btn btn-book btn-book-xl" href="'+CONTACT.booking+'" target="_blank" rel="noopener">'+t("ctaBookXl")+'</a>'+
-      '<p class="or">'+esc(t("ctaOr"))+'</p>'+
       teaser+
       '<form class="cta-send" id="send-form" novalidate>'+
         '<div class="text-field"><label for="send-email">'+esc(t("emailLabel"))+'</label><input id="send-email" type="email" required autocomplete="email" placeholder="'+esc(t("emailPh"))+'"></div>'+
         '<div class="text-field"><label for="send-phone">'+t("phoneLabel")+'</label><input id="send-phone" type="tel" autocomplete="tel" maxlength="30" placeholder="'+esc(t("phonePh"))+'"></div>'+
         '<div class="text-field"><label for="send-message">'+t("msgLabel")+'</label><textarea id="send-message" rows="3" maxlength="2000" placeholder="'+esc(t("msgPh"))+'"></textarea></div>'+
-        '<button class="btn btn-secondary" type="submit" id="send-btn">'+esc(t("sendBtn"))+'</button>'+
+        '<button class="btn btn-send" type="submit" id="send-btn">'+esc(t("sendBtn"))+'</button>'+
         '<p class="status" id="send-status" role="status"></p>'+
       '</form>')+
     '</section>'+
