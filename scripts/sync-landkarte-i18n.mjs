@@ -15,7 +15,7 @@ import { navByLocale, uiByLocale, siteConfig } from "../src/config/site.ts";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sourcePath = join(root, "public", "landkarte", "index.html");
 
-const lkPath = (l) => (l === "de" ? "/landkarte/" : `/${l}/landkarte/`);
+const lkPath = (l, slug = "landkarte") => (l === "de" ? `/${slug}/` : `/${l}/${slug}/`);
 const LEGAL = {
   de: [["Impressum", "impressum"], ["Datenschutz", "datenschutz"], ["AGB", "agb"]],
   fr: [["Mentions légales", "impressum"], ["Confidentialité", "datenschutz"], ["CGV", "agb"]],
@@ -23,13 +23,13 @@ const LEGAL = {
 };
 const LINKEDIN = { de: "Loïc Lavanchy auf LinkedIn", fr: "Loïc Lavanchy sur LinkedIn", en: "Loïc Lavanchy on LinkedIn" };
 
-function siteHeader(l) {
+function siteHeader(l, slug = "landkarte") {
   const ui = uiByLocale[l];
   const nav = navByLocale[l]
     .map((i) => `<li><a href="${i.href}"${i.href === lkPath(l) ? ' aria-current="page"' : ""}>${i.label}</a></li>`)
     .join("");
   const langs = ["de", "fr", "en"]
-    .map((x) => `<li><a href="${lkPath(x)}"${x === l ? ' aria-current="page"' : ""}>${x.toUpperCase()}</a></li>`)
+    .map((x) => `<li><a href="${lkPath(x, slug)}"${x === l ? ' aria-current="page"' : ""}>${x.toUpperCase()}</a></li>`)
     .join("");
   return `<!-- SITE-HEADER:START (generiert von scripts/sync-landkarte-i18n.mjs, nicht von Hand ändern) -->
 <header class="sh">
@@ -63,13 +63,13 @@ function siteFooter(l) {
 <!-- SITE-FOOTER:END -->`;
 }
 
-function withChrome(html, l) {
+function withChrome(html, l, slug = "landkarte") {
   const swap = (h, name, block) => {
     const re = new RegExp(`<!-- ${name}:START[\\s\\S]*?<!-- ${name}:END -->`);
     if (!re.test(h)) throw new Error(`sync-landkarte: Marker ${name} nicht gefunden`);
     return h.replace(re, () => block);
   };
-  return swap(swap(html, "SITE-HEADER", siteHeader(l)), "SITE-FOOTER", siteFooter(l));
+  return swap(swap(html, "SITE-HEADER", siteHeader(l, slug)), "SITE-FOOTER", siteFooter(l));
 }
 
 const source = withChrome(readFileSync(sourcePath, "utf8"), "de");
@@ -101,8 +101,8 @@ function replaceAll(html, from, to, label) {
   return html.split(from).join(to);
 }
 
-for (const [lang, L] of Object.entries(LANGS)) {
-  let html = withChrome(source, lang);
+function localize(html, lang) {
+  const L = LANGS[lang];
   html = replaceAll(html, '<html lang="de-CH">', `<html lang="${L.htmlLang}">`, "html lang");
   html = replaceAll(html, `<title>${DE.title}</title>`, `<title>${L.title}</title>`, "title");
   html = replaceAll(html, `content="${DE.title}"`, `content="${L.title}"`, "og/twitter title");
@@ -112,9 +112,30 @@ for (const [lang, L] of Object.entries(LANGS)) {
   html = replaceAll(html, `<meta property="og:url" content="${U}/landkarte/">`, `<meta property="og:url" content="${U}/${lang}/landkarte/">`, "og:url");
   html = replaceAll(html, "/landkarte/og-de.jpg", `/landkarte/og-${lang}.jpg`, "og image");
   html = replaceAll(html, '<meta property="og:locale" content="de_CH">', `<meta property="og:locale" content="${L.ogLocale}">`, "og:locale");
+  return html;
+}
 
+for (const lang of Object.keys(LANGS)) {
+  const html = localize(withChrome(source, lang), lang);
   const targetDir = join(root, "public", lang, "landkarte");
   mkdirSync(targetDir, { recursive: true });
   writeFileSync(join(targetDir, "index.html"), html);
   console.log(`landkarte: ${lang}/landkarte/index.html aktualisiert`);
+}
+
+// Advents-Variante (Freebie Adventskalender): /adventslandkarte/, /en/adventslandkarte/, /fr/adventslandkarte/.
+// Gleiche Landkarte, zusätzlich «Diese Auswertung als PDF» ohne E-Mail (erkennt die Seite am Pfad).
+// Nicht im Menü, nicht in der Sitemap, noindex. Sprachumschalter bleibt innerhalb der Advents-Variante.
+for (const lang of ["de", ...Object.keys(LANGS)]) {
+  let html = withChrome(source, lang, "adventslandkarte");
+  if (lang !== "de") html = localize(html, lang);
+  const own = `${U}${lkPath(lang, "adventslandkarte")}`;
+  html = replaceAll(html, '<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex, follow">', "robots");
+  html = html.replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n/g, "");
+  html = html.replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="${own}">`);
+  html = html.replace(/<meta property="og:url" content="[^"]+">/, `<meta property="og:url" content="${own}">`);
+  const targetDir = join(root, "public", ...(lang === "de" ? [] : [lang]), "adventslandkarte");
+  mkdirSync(targetDir, { recursive: true });
+  writeFileSync(join(targetDir, "index.html"), html);
+  console.log(`landkarte: ${lang === "de" ? "" : lang + "/"}adventslandkarte/index.html aktualisiert`);
 }

@@ -26,6 +26,9 @@ deploy/htpasswd
 # jetbrains setting folder
 .idea/
 
-# Kopien der Copy-Paste-Landkarte, erzeugt von scripts/sync-landkarte-i18n.mjs (prebuild)
+# Kopien der Copy-Paste-Landkarte (inkl. Advents-Variante), erzeugt von scripts/sync-landkarte-i18n.mjs (prebuild)
 public/en/landkarte/
 public/fr/landkarte/
+public/adventslandkarte/
+public/en/adventslandkarte/
+public/fr/adventslandkarte/

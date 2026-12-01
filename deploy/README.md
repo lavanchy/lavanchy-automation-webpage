@@ -79,6 +79,8 @@ der Container `landkarte-render` öffnet `https://lavanchyautomation.ch/landkart
 
 Genutzt von den n8n-Workflows «[Landkarte] Ergebnis-Webhook» (Node «PDF rendern», Fallback: PDF aus dem Browser)
 und «[Landkarte] PDF neu erstellen» (Webhook `/webhook/landkarte-pdf-neu?id=<JP-ID>&key=<Schlüssel>`, `&dry=1` = nur Daten prüfen).
+Dazu «[Landkarte] Kurz-PDF ohne E-Mail (Advent)» (Webhook `/webhook/landkarte-pdf-ansicht`, für `/adventslandkarte/`):
+rendert mit `data.variant = "ansicht"` die Bildschirm-Kurzfassung und gibt sie direkt zurück, ohne Joinpoint/Mail/Speicherung.
 
 Deploy / Update (vom Laptop, im Repo-Root):
 
