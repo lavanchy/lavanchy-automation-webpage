@@ -341,8 +341,10 @@ html.lk-render,html.lk-render body{background:#fff;margin:0;padding:0}
 html.lk-render .pdf-export :is(.stat,.jam,.box,.overview,.cta,.report-head,.stats,.method,.signature,.ki-line,.ovt tr){break-inside:avoid}
 html.lk-render .pdf-export .section > h3{break-after:avoid}
 .pdf-export{width:794px;padding:26px 36px 10px;background:#fff;color:var(--ink);font-size:11.5px}
-.pdf-export .pdf-brand{font-family:var(--font-display);font-weight:700;font-size:16px;display:flex;align-items:center;gap:9px;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:16px}
+.pdf-export .pdf-brand{font-family:var(--font-display);font-weight:700;font-size:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:9px;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:16px}
 .pdf-export .pdf-brand span{font-weight:500;color:var(--muted)}
+.pdf-export .pdf-brand img{display:block;height:62px;width:auto}
+.pdf-export a{color:inherit}
 .pdf-export .no-print,.pdf-export .book-banner,.pdf-export .btn-book-xl,.pdf-export .cta .or,.pdf-export .tools-row,.pdf-export .cta .status,.pdf-export .cta-send{display:none !important}
 .pdf-export .report{display:block}
 .pdf-export .report > *{margin:0 0 16px}
@@ -350,8 +352,10 @@ html.lk-render .pdf-export .section > h3{break-after:avoid}
 .pdf-export .report-head h2{font-size:26px}
 .pdf-export .report-head .meta{font-size:12.5px}
 .pdf-export .print-only{display:block}
-.pdf-export .print-only img{display:block;width:100%;height:300px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
-.pdf-export .print-only.compact img{height:200px}
+.pdf-export .print-only .pdf-city{position:relative;border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.pdf-export .print-only img{display:block;width:100%;height:auto}
+.pdf-export .pdf-city .lbl{font-size:10px;padding:2px 6px;border-radius:6px;box-shadow:none}
+.pdf-export .pdf-city .lbl span{font-size:9px}
 .pdf-export .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .pdf-export .stat{padding:12px}
 .pdf-export .stat .v{font-size:22px}
@@ -386,9 +390,16 @@ html.lk-render .pdf-export .section > h3{break-after:avoid}
 .pdf-export .cta p,.pdf-export .cta .addr{color:var(--ink);font-size:12px}
 .pdf-export .method{font-size:11px}
 .pdf-export .method summary{list-style:none}
-.pdf-export .pdf-teaser{border-color:var(--line)}
-.pdf-export .pdf-teaser h4{color:var(--ink);font-size:14px}
-.pdf-export .pdf-teaser ul{color:var(--ink);font-size:12px}
+.pdf-export .pdf-teaser{border-color:var(--line);padding:10px 14px;max-width:none}
+.pdf-export .pdf-teaser h4{color:var(--ink);font-size:13px;margin-bottom:4px}
+.pdf-export .pdf-teaser ul{color:var(--ink);font-size:11.5px;gap:1px}
+.pdf-export .cta p{max-width:none}
+.pdf-export .findings{gap:6px}
+.pdf-export .findings li{font-size:12px;padding:8px 14px}
+.pdf-export .more-hint{font-size:11px}
+.pdf-export .signature{display:flex;justify-content:space-between;gap:12px;padding-top:6px;font-size:9.5px}
+.pdf-export .report > .signature{margin:0}
+.pdf-export .box.start{padding:12px 14px;gap:5px}
 .pdf-export .signature{font-size:10.5px}
 @media print{
   @page{size:A4;margin:12mm 14mm}
@@ -427,6 +438,28 @@ html.lk-render .pdf-export .section > h3{break-after:avoid}
   .method ul{font-size:11px}
   .signature{font-size:10.5px}
 }
+
+/* Hausaufgabe im PDF (Vollversion) */
+.box.hw{border:2px dashed var(--accent);background:#fff}
+.box.hw .eyebrow{color:var(--accent)}
+.hwt{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.hwt th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.hwt td{padding:9px 8px;vertical-align:middle}
+.hwt td small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.hwt .c{text-align:center}
+.hwt .hw-fields td{padding:2px 8px 10px;border-bottom:1px solid var(--line);display:table-cell}
+.hw-field{display:inline-flex;align-items:flex-end;gap:8px;width:calc(50% - 10px);margin-right:10px;font-size:11px;color:var(--muted)}
+.hw-field span{white-space:nowrap}
+.hw-field i{flex:1;border-bottom:1px solid #9AA8B5;height:14px}
+.hw-box{display:inline-block;width:16px;height:16px;border:1.5px solid var(--ink);border-radius:3px}
+.hw-note{font-size:13px;color:var(--muted);margin-top:10px}
+.pdf-export .hw-head,.pdf-export .hw-row{break-inside:avoid;page-break-inside:avoid}
+.pdf-export .hw-head{break-after:avoid}
+html.lk-render .pdf-export .box.hw{break-inside:auto;display:block}
+.pdf-export .box.hw .hw-head{display:grid;gap:6px}
+.pdf-export .hwt{font-size:12px}
+.pdf-export .hwt th{font-size:10.5px}
+.pdf-export .hwt td{padding:7px 8px 4px}
 </style>
 </head>
 <body>
@@ -703,6 +736,12 @@ de:{
     bestellungen:"Prüfe, in welchem Format Bestellungen ankommen (Mail, Formular, PDF). Je einheitlicher, desto einfacher der automatische Abgleich."
   },
   nextLabel:"Erster Schritt:",
+  hwEyebrow:"Vor unserem Termin",
+  hwTitle:"Deine Hausaufgabe: Braucht es das noch?",
+  hwText:"Bevor wir etwas automatisieren, lohnt sich pro Ablauf eine einfache Frage: Was würde passieren, wenn diese Aufgabe ab morgen niemand mehr erledigt? Was niemand vermisst, muss man nicht automatisieren, man kann es weglassen. Kreuz an, trag ein, wer den Ablauf heute macht und mit welchen Tools genau, und bring das Blatt zum Termin mit.",
+  hwCols:["Ablauf","Wird noch gebraucht","Wird nicht mehr gebraucht","Weiss nicht"],
+  hwWho:"Verantwortliche Person", hwTools:"Genaue Tools", perMonth:"pro Monat",
+  hwNote:"Bei «Weiss nicht»: Frag die Person, die das Ergebnis bekommt, ob ihr etwas fehlen würde.",
   allJamsTitle:n=>n===1 ? "Dein Ablauf im Detail" : "Alle "+n+" Abläufe im Detail",
   moreTitle:"Weitere Befunde",
   islandShort:x=>"Bei "+x+" hängt das Wissen an wenigen Köpfen.",
@@ -712,7 +751,7 @@ de:{
   privOkShort:"Nach deinen Angaben landen keine Kundendaten in KI-Tools.",
   moreHint:"Ausführlich mit Empfehlung im PDF-Bericht.",
   pdfTeaserTitle:"Im vollständigen Bericht (PDF)",
-  pdfTeaser:n=>[(n===1 ? "Dein Ablauf" : "Alle "+n+" Abläufe")+" mit Weg zwischen den Tools und Stunden", "Pro Ablauf: warum er sich automatisieren lässt und ein konkreter erster Schritt", "Wissen im Team und KI-Datenschutz, jeweils mit Empfehlung", "Deine 3D-Landkarte, zum Ablegen oder Weitergeben ans Team"],
+  pdfTeaser:n=>[(n===1 ? "Dein Ablauf" : "Alle "+n+" Abläufe")+" mit Weg zwischen den Tools und Stunden", "Pro Ablauf: warum er sich automatisieren lässt und ein konkreter erster Schritt", "Wissen im Team und KI-Datenschutz, jeweils mit Empfehlung", "Deine 3D-Landkarte, zum Ablegen oder Weitergeben ans Team", "Checkliste für unseren Termin: welche Abläufe es noch braucht, wer sie macht und mit welchen Tools", "So rechnet die Landkarte: alle Annahmen offen erklärt"],
   reportEyebrow:"Dein Report",
   reportTitle:f=>"Zeitfresser-Landkarte"+(f ? " für "+f : ""),
   reportMeta:(n,p)=>n+" Tools · heute laufen ca. "+p+" % der Übertragungen automatisch",
@@ -740,7 +779,7 @@ de:{
   ctaText:"In 30 Minuten schauen wir deine Landkarte gemeinsam an. Wir nehmen den Ablauf mit den meisten Stunden und gehen ihn Schritt für Schritt durch. Du erfährst, was sich lohnt, was es ungefähr kostet und was du besser so lässt, wie es ist.",
   pdfCtaTitle:"Hol dir deinen vollständigen Bericht als PDF",
   pdfCtaText:"Kostenlos per E-Mail, zum Ablegen oder Weitergeben ans Team. Loïc erhält dein Ergebnis ebenfalls und meldet sich persönlich bei dir.",
-  printCta:e=>"<b>Termin buchen (30 Min., kostenlos):</b> cal.meetergo.com/loic-lavanchy/30-min-meeting<br><b>E-Mail:</b> "+e,
+  printCta:e=>"<b>Termin buchen (30 Min., kostenlos):</b> <a href=\"https://cal.meetergo.com/loic-lavanchy/30-min-meeting\">cal.meetergo.com/loic-lavanchy/30-min-meeting</a><br><b>E-Mail:</b> <a href=\"mailto:"+e+"\">"+e+"</a>",
   emailLabel:"Deine E-Mail-Adresse", emailPh:"name@firma.ch",
   phoneLabel:"Telefonnummer <span style='font-weight:400;color:#9FB2C3'>(optional)</span>", phonePh:"+41 79 123 45 67",
   msgLabel:"Nachricht an Loïc <span style='font-weight:400;color:#9FB2C3'>(optional)</span>", msgPh:"Was möchtest du noch dazu sagen?",
@@ -879,6 +918,12 @@ en:{
     bestellungen:"Check in which format orders arrive (email, form, PDF). The more uniform, the easier the automated matching."
   },
   nextLabel:"First step:",
+  hwEyebrow:"Before our meeting",
+  hwTitle:"Your homework: is this still needed?",
+  hwText:"Before we automate anything, one simple question per process is worth asking: what would happen if nobody did this task from tomorrow on? What nobody misses doesn’t need to be automated, it can simply be dropped. Tick the boxes, note who does the process today and with which tools exactly, and bring this page to our meeting.",
+  hwCols:["Process","Still needed","No longer needed","Not sure"],
+  hwWho:"Person responsible", hwTools:"Exact tools", perMonth:"per month",
+  hwNote:"If you’re not sure: ask the person who receives the result whether they would miss anything.",
   allJamsTitle:n=>n===1 ? "Your process in detail" : "All "+n+" processes in detail",
   moreTitle:"Further findings",
   islandShort:x=>"With "+x+", the knowledge sits with very few people.",
@@ -888,7 +933,7 @@ en:{
   privOkShort:"According to your answers, no customer data ends up in AI tools.",
   moreHint:"In detail, with recommendations, in the PDF report.",
   pdfTeaserTitle:"In the full report (PDF)",
-  pdfTeaser:n=>[(n===1 ? "Your process" : "All "+n+" processes")+" with the route between tools and hours", "For each process: why it can be automated and a concrete first step", "Team knowledge and AI data protection, each with a recommendation", "Your 3D map, to file or share with your team"],
+  pdfTeaser:n=>[(n===1 ? "Your process" : "All "+n+" processes")+" with the route between tools and hours", "For each process: why it can be automated and a concrete first step", "Team knowledge and AI data protection, each with a recommendation", "Your 3D map, to file or share with your team", "Checklist for our meeting: which processes are still needed, who does them and with which tools", "How the map calculates: every assumption explained"],
   reportEyebrow:"Your report",
   reportTitle:f=>"Time-Drain Map"+(f ? " for "+f : ""),
   reportMeta:(n,p)=>n+" tools · today about "+p+" % of transfers run automatically",
@@ -916,7 +961,7 @@ en:{
   ctaText:"In 30 minutes, we go through your map together. We take the process with the most hours and walk through it step by step. You’ll find out what’s worth it, roughly what it costs and what you’re better off leaving as it is.",
   pdfCtaTitle:"Get your full report as a PDF",
   pdfCtaText:"Free by email, to keep or share with your team. Loïc also receives your result and will get in touch with you personally.",
-  printCta:e=>"<b>Book a call (30 min, free):</b> cal.meetergo.com/loic-lavanchy/30-min-meeting<br><b>Email:</b> "+e,
+  printCta:e=>"<b>Book a call (30 min, free):</b> <a href=\"https://cal.meetergo.com/loic-lavanchy/30-min-meeting\">cal.meetergo.com/loic-lavanchy/30-min-meeting</a><br><b>Email:</b> <a href=\"mailto:"+e+"\">"+e+"</a>",
   emailLabel:"Your email address", emailPh:"name@company.com",
   phoneLabel:"Phone number <span style='font-weight:400;color:#9FB2C3'>(optional)</span>", phonePh:"+41 79 123 45 67",
   msgLabel:"Message to Loïc <span style='font-weight:400;color:#9FB2C3'>(optional)</span>", msgPh:"Anything you’d like to add?",
@@ -1055,6 +1100,12 @@ fr:{
     bestellungen:"Vérifiez sous quel format les commandes arrivent (e-mail, formulaire, PDF). Plus c’est uniforme, plus le rapprochement automatique est simple."
   },
   nextLabel:"Première étape :",
+  hwEyebrow:"Avant notre rendez-vous",
+  hwTitle:"Votre préparation : en a-t-on encore besoin ?",
+  hwText:"Avant d’automatiser quoi que ce soit, une question simple vaut la peine pour chaque processus : que se passerait-il si plus personne ne faisait cette tâche dès demain ? Ce qui ne manque à personne n’a pas besoin d’être automatisé, on peut simplement l’abandonner. Cochez les cases, notez qui s’en occupe aujourd’hui et avec quels outils exactement, puis apportez cette page au rendez-vous.",
+  hwCols:["Processus","Toujours nécessaire","Plus nécessaire","Je ne sais pas"],
+  hwWho:"Personne responsable", hwTools:"Outils exacts", perMonth:"par mois",
+  hwNote:"Si vous ne savez pas : demandez à la personne qui reçoit le résultat s’il lui manquerait quelque chose.",
   allJamsTitle:n=>n===1 ? "Votre processus en détail" : "Les "+n+" processus en détail",
   moreTitle:"Autres constats",
   islandShort:x=>"Pour "+x+", le savoir repose sur très peu de personnes.",
@@ -1064,7 +1115,7 @@ fr:{
   privOkShort:"D’après vos réponses, aucune donnée client ne se retrouve dans des outils d’IA.",
   moreHint:"En détail, avec recommandations, dans le rapport PDF.",
   pdfTeaserTitle:"Dans le rapport complet (PDF)",
-  pdfTeaser:n=>[(n===1 ? "Votre processus" : "Les "+n+" processus")+" avec le trajet entre les outils et les heures", "Pour chaque processus : pourquoi il peut être automatisé et une première étape concrète", "Savoir dans l’équipe et protection des données IA, avec recommandations", "Votre carte 3D, à archiver ou à transmettre à votre équipe"],
+  pdfTeaser:n=>[(n===1 ? "Votre processus" : "Les "+n+" processus")+" avec le trajet entre les outils et les heures", "Pour chaque processus : pourquoi il peut être automatisé et une première étape concrète", "Savoir dans l’équipe et protection des données IA, avec recommandations", "Votre carte 3D, à archiver ou à transmettre à votre équipe", "Liste de contrôle pour notre rendez-vous : quels processus sont encore nécessaires, qui s’en occupe et avec quels outils", "Comment la carte calcule : toutes les hypothèses expliquées"],
   reportEyebrow:"Votre rapport",
   reportTitle:f=>"Carte des pertes de temps"+(f ? " pour "+f : ""),
   reportMeta:(n,p)=>n+" outils · aujourd’hui, env. "+p+" % des transferts sont automatisés",
@@ -1092,7 +1143,7 @@ fr:{
   ctaText:"En 30 minutes, nous parcourons votre carte ensemble. Nous prenons le processus qui prend le plus d’heures et le passons en revue étape par étape. Vous saurez ce qui vaut la peine, ce que cela coûte environ et ce qu’il vaut mieux laisser tel quel.",
   pdfCtaTitle:"Recevez votre rapport complet en PDF",
   pdfCtaText:"Gratuitement par e-mail, à conserver ou à partager avec votre équipe. Loïc reçoit également votre résultat et vous contactera personnellement.",
-  printCta:e=>"<b>Réserver un appel (30 min, gratuit) :</b> cal.meetergo.com/loic-lavanchy/30-min-meeting<br><b>E-mail :</b> "+e,
+  printCta:e=>"<b>Réserver un appel (30 min, gratuit) :</b> <a href=\"https://cal.meetergo.com/loic-lavanchy/30-min-meeting\">cal.meetergo.com/loic-lavanchy/30-min-meeting</a><br><b>E-mail :</b> <a href=\"mailto:"+e+"\">"+e+"</a>",
   emailLabel:"Votre adresse e-mail", emailPh:"nom@entreprise.ch",
   phoneLabel:"Numéro de téléphone <span style='font-weight:400;color:#9FB2C3'>(facultatif)</span>", phonePh:"+41 79 123 45 67",
   msgLabel:"Message à Loïc <span style='font-weight:400;color:#9FB2C3'>(facultatif)</span>", msgPh:"Souhaitez-vous ajouter quelque chose ?",
@@ -1390,7 +1441,7 @@ City.prototype.build = function(res, tools, opts){
     el.className = "lbl" + (isl ? " island" : "");
     el.innerHTML = "<b>"+esc(toolName(t))+"</b>" + (ld ? "<span>"+fmtH(ld)+" "+esc(L.hWeek)+"</span>" : (opts && opts.emptyLabels ? "<span class='none'>"+esc(tr(L.noFlow))+"</span>" : ""));
     this.labels.appendChild(el);
-    this.buildings.push({el, anchor: new T.Vector3(p.x, h+0.6, p.z)});
+    this.buildings.push({el, anchor: new T.Vector3(p.x, h+0.6, p.z), ld: ld || 0});
   });
 
   this.fitCamera();
@@ -1612,15 +1663,16 @@ function resultPayload(a, r){
 }
 
 /* PDF-Layout (Kopf + vollständiger Bericht + Stadtbild). Das PDF selbst erzeugt der Server (deploy/landkarte-render). */
-function buildPdfDom(a, r, snap, short){
+function buildPdfDom(a, r, snap, short, labels){
   const wrap = document.createElement("div");
   wrap.className = "pdf-export";
-  wrap.innerHTML = '<div class="pdf-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 12 6 4l4 6 2-3 2 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lavanchy <span>Automation</span></div>';
+  wrap.innerHTML = '<div class="pdf-brand"><div>'+esc(t("title"))+'</div><a href="https://lavanchyautomation.ch"><img src="/landkarte/logo-pdf.png" alt="Lavanchy Automation"></a></div>';
   const full = document.createElement("div");
   full.className = "report";
   full.innerHTML = short ? reportBody(a, r, false, true) : reportBody(a, r, true);
   const holder = full.querySelector("#print-city");
-  if(holder) holder.innerHTML = snap ? '<img alt="" src="'+snap+'">' : "";
+  if(holder) holder.innerHTML = snap ? '<div class="pdf-city"><img alt="" src="'+snap+'">'+
+    (labels || []).map(l=>'<div class="'+l.cls+'" style="left:'+l.x.toFixed(2)+'%;top:'+l.y.toFixed(2)+'%">'+l.html+'</div>').join("")+'</div>' : "";
   full.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"));
   wrap.appendChild(full);
   return wrap;
@@ -1698,6 +1750,16 @@ function reportBody(a, r, full, short){
       '<p class="more-hint">'+esc(t("moreHint"))+'</p></section>';
   }
 
+  const hwLine = (label)=>'<span class="hw-field"><span>'+esc(tr(label))+'</span><i></i></span>';
+  const homework = (full && r.items.length)
+    ? '<section class="section homework"><div class="box hw"><div class="hw-head"><div class="eyebrow">'+esc(t("hwEyebrow"))+'</div><h4>'+esc(t("hwTitle"))+'</h4><p>'+esc(t("hwText"))+'</p></div>'+
+      '<table class="hwt"><colgroup><col style="width:43%"><col style="width:19%"><col style="width:19%"><col style="width:19%"></colgroup><thead><tr>'+
+      L.hwCols.map((c,i)=>'<th'+(i ? ' class="c"' : '')+'>'+esc(tr(c))+'</th>').join("")+'</tr></thead>'+
+      r.items.map(it=>'<tbody class="hw-row"><tr><td><b>'+esc(taskLabel(it.id))+'</b><small>'+esc(toolName(it.src))+' → '+esc(toolName(it.dst))+' · '+esc(fmtH(Math.round(it.manual/12)))+' h '+esc(t("perMonth"))+'</small></td>'+
+        '<td class="c"><span class="hw-box"></span></td><td class="c"><span class="hw-box"></span></td><td class="c"><span class="hw-box"></span></td></tr>'+
+        '<tr class="hw-fields"><td colspan="4">'+hwLine(L.hwWho)+hwLine(L.hwTools)+'</td></tr></tbody>').join("")+
+      '</table><p class="hw-note">'+esc(t("hwNote"))+'</p></div></section>'
+    : '';
   const teaser = '<div class="pdf-teaser"><h4>'+esc(t("pdfTeaserTitle"))+'</h4><ul>'+
     L.pdfTeaser(r.items.length).map(x=>'<li>'+esc(tr(x))+'</li>').join("")+'</ul></div>';
 
@@ -1708,7 +1770,7 @@ function reportBody(a, r, full, short){
   return '<header class="report-head"><div class="eyebrow">'+esc(t("reportEyebrow"))+(short ? ' · '+esc(t("shortEyebrow")) : '')+' · '+esc(date)+'</div>'+
       '<h2>'+esc(t("reportTitle", a.firma))+'</h2>'+
       '<p class="meta">'+esc(optLabel("branche", a.branche))+' · '+esc(teamText(a.team))+' · '+esc(t("reportMeta", a.tools.length, Math.round(r.autoShare*100)))+'</p></header>'+
-    (full || short ? '<div class="print-only'+(list.length > 3 ? ' compact' : '')+'" id="print-city"></div>' : '')+
+    (full || short ? '<div class="print-only" id="print-city"></div>' : '')+
     '<div class="stats">'+
       '<div class="stat hot"><div class="v">'+fmt(r.manualYear/12)+'</div><div class="l">'+esc(t("stat1m"))+'</div></div>'+
       '<div class="stat"><div class="v">'+fmt(r.saveYear/12)+'</div><div class="l">'+esc(t("stat2m"))+'</div></div>'+
@@ -1724,6 +1786,7 @@ function reportBody(a, r, full, short){
       '<p>'+t("startText", fmtH(first.save/WEEKS))+'</p>'+
       '<p>'+esc(goalSentence(a.goal, r.saveWeek))+'</p><p class="sig">'+esc(CONTACT.name)+', Lavanchy Automation</p></div></section>' : '')+
     findings+
+    homework+
     dlBox+
     '<section class="cta"><h3>'+esc(t(full ? "ctaTitle" : "pdfCtaTitle"))+'</h3>'+
       (short ? '' : '<p>'+esc(t(full ? "ctaText" : "pdfCtaText"))+'</p>')+
@@ -1742,10 +1805,10 @@ function reportBody(a, r, full, short){
       '<button class="btn btn-ghost" type="button" id="edit-btn">'+esc(t("editBtn"))+'</button>'+
       '<button class="btn btn-ghost" type="button" id="restart-btn">'+esc(t("restartBtn"))+'</button>'+
     '</div>')+
-    '<details class="method"'+(full || short ? ' open' : '')+'><summary>'+esc(t("methodTitle"))+'</summary><ul>'+
+    (short ? '' : '<details class="method"'+(full ? ' open' : '')+'><summary>'+esc(t("methodTitle"))+'</summary><ul>'+
       L.method.map(m=>'<li>'+esc(tr(m))+'</li>').join("")+
-    '</ul></details>'+
-    '<div class="signature"><span>'+esc(t("signature"))+'</span><span>'+CONTACT.email+' · lavanchyautomation.ch</span></div>';
+    '</ul></details>')+
+    (short ? '' : '<div class="signature"><span>'+esc(t("signature"))+'</span><span><a href="mailto:'+CONTACT.email+'">'+CONTACT.email+'</a> · <a href="https://lavanchyautomation.ch">lavanchyautomation.ch</a></span></div>');
 }
 
 function renderReport(a, r){
@@ -1924,10 +1987,13 @@ window.__lkRender = async function(d, opts){
   const a = conv.answers;
   if(opts.date){ const dt = new Date(opts.date); if(!isNaN(dt)) REPORT_DATE = dt; }
   const r = compute(a);
-  let snap = null;
+  let snap = null, labels = [];
   if(city.ok && r.items.length){
     const host = document.createElement("div");
-    host.style.cssText = "position:fixed;left:0;top:0;width:1200px;height:560px";
+    /* Bildhöhe: Vollversion bis 3 Abläufe höher; mit Übersichtstabelle (ab 4) und in der Kurzfassung
+       etwas flacher, damit Tabelle bzw. Kurzfassung kompakt bleiben. Das Bild wird nie beschnitten. */
+    const short0 = (d && d.variant === "ansicht") || opts.variant === "ansicht";
+    host.style.cssText = "position:fixed;left:0;top:0;width:1200px;height:"+(short0 || r.items.length > 3 ? 560 : 660)+"px";
     document.body.appendChild(host);
     city.controls.autoRotate = false;
     city.mount(host);
@@ -1935,13 +2001,50 @@ window.__lkRender = async function(d, opts){
     await new Promise(res=>setTimeout(res, 800));
     city.renderer.render(city.scene, city.camera);
     try { snap = city.renderer.domElement.toDataURL("image/jpeg", 0.88); } catch(e){ snap = city.snapshot(); }
+    /* Beschriftungen (Tool + Stunden) als Text über dem Bild, Position wie auf dem Bildschirm.
+       Nur die 3 Gebäude mit den meisten Stunden, sonst wird die Karte bei vielen Abläufen unlesbar. */
+    const v = new THREE.Vector3();
+    labels = city.buildings.filter(b=>b.ld > 0).sort((x,y)=>y.ld - x.ld).slice(0, 3).map(b=>{
+      v.copy(b.anchor).project(city.camera);
+      return v.z > 1 ? null : { x:(v.x+1)/2*100, y:(1-v.y)/2*100, cls:b.el.className, html:b.el.innerHTML };
+    }).filter(Boolean);
     host.remove();
   }
   document.body.innerHTML = "";
   const short = (d && d.variant === "ansicht") || opts.variant === "ansicht";
-  document.body.appendChild(buildPdfDom(a, r, snap, short));
+  document.body.appendChild(buildPdfDom(a, r, snap, short, labels));
   await document.fonts.ready;
   await Promise.all([...document.images].map(img=>img.decode ? img.decode().catch(()=>{}) : null));
+  /* Die Übersicht (ab 4 Abläufen) muss ganz auf Seite 1 stehen: sonst das Stadtbild proportional verkleinern */
+  const ov = document.querySelector(".pdf-export .overview"), pc = document.querySelector(".pdf-export .pdf-city");
+  if(ov && pc){
+    const PAGE = (297 - 22) / 25.4 * 96 - 4;   /* A4 minus @page-Ränder (10 mm + 12 mm), in CSS-Pixeln */
+    const top0 = document.querySelector(".pdf-export").getBoundingClientRect().top;
+    for(let k = 0; k < 6; k++){
+      const over = ov.getBoundingClientRect().bottom - top0 - PAGE;
+      if(over <= 0) break;
+      const h = pc.getBoundingClientRect().height, w = pc.getBoundingClientRect().width;
+      const nw = Math.max(w * 0.35, w * (h - over - 2) / h);
+      pc.style.width = nw + "px"; pc.style.margin = "0 auto";
+    }
+  }
+  /* Beschriftungen im Bild halten und Überlappungen auflösen (grösster Ablauf zuerst, die anderen weichen nach unten aus) */
+  if(pc){
+    const box = pc.getBoundingClientRect(), placed = [];
+    pc.querySelectorAll(".lbl").forEach(el=>{
+      let r = el.getBoundingClientRect();
+      let dy = Math.max(0, box.top + 4 - r.top);
+      const dx = Math.max(0, box.left + 4 - r.left) - Math.max(0, r.right - (box.right - 4));
+      for(let k = 0; k < 8; k++){
+        const top = r.top + dy, bottom = r.bottom + dy, left = r.left + dx, right = r.right + dx;
+        const hit = placed.find(q=>left < q.right + 4 && right > q.left - 4 && top < q.bottom + 3 && bottom > q.top - 3);
+        if(!hit) break;
+        dy += hit.bottom + 3 - top;
+      }
+      if(dy || dx){ el.style.top = "calc(" + el.style.top + " + " + dy.toFixed(1) + "px)"; el.style.left = "calc(" + el.style.left + " + " + dx.toFixed(1) + "px)"; }
+      r = el.getBoundingClientRect(); placed.push({top:r.top, bottom:r.bottom, left:r.left, right:r.right});
+    });
+  }
   return { warnings: conv.warnings, items: r.items.length, city: !!snap };
 };
 
